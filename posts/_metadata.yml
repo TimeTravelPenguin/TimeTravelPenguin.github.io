@@ -13,6 +13,7 @@ date-format: "D MMMM YYYY"
 code-copy: true
 code-overflow: scroll
 code-line-numbers: true
+featured: false
 
 # Publishing
 citation: true

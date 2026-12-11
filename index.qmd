@@ -1,15 +1,62 @@
 ---
 title: "Home"
+
 listing:
-  contents: posts
-  feed: true
-  sort: "date desc"
-  type: default
-  categories: true
-  sort-ui: false
-  filter-ui: false
+  - id: featured-content
+    contents:
+      - "posts/*/index.qmd"
+      - "projects/*/index.qmd"
+    type: grid
+    include:
+      featured: true
+    fields: [image, title, description, categories]
+    grid-columns: 3
+    image-height: 180px
+    sort: "date desc"
+    categories: false
+    sort-ui: false
+    filter-ui: false
+
+  - id: recent-posts
+    contents: "posts/*/index.qmd"
+    type: default
+    sort: "date desc"
+    max-items: 3
+    fields: [title, description, date, categories, reading-time]
+    categories: false
+    sort-ui: false
+    filter-ui: false
+
+  - id: recent-projects
+    contents: "projects/*/index.qmd"
+    type: grid
+    sort: "date-modified desc"
+    max-items: 3
+    categories: false
+    sort-ui: false
+    filter-ui: false
+    template-params:
+      columns: 3
+      image-height: 180px
+
 page-layout: full
-title-block-banner: true
+title-block-banner: false
+toc: false
 ---
 
+Welcome to my personal website, where I share projects,
+notes, and discussions on mathematics and computer science.
 
+## Latest Posts
+
+::: {#recent-posts}
+:::
+
+[View all posts →](posts.qmd)
+
+## Latest Projects
+
+::: {#recent-projects}
+:::
+
+[View all projects →](projects.qmd)
