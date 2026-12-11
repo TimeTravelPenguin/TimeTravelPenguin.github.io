@@ -32,6 +32,11 @@ jobs:
       - name: Render Website
         run: quarto render
 
+      - name: Verify Website
+        run: |
+          find _site -maxdepth 2 -type f
+          test -s _site/index.html
+
       - name: Upload Website
         uses: actions/upload-pages-artifact@v4
         with:
