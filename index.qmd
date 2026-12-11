@@ -47,6 +47,11 @@ toc: false
 Welcome to my personal website, where I share projects,
 notes, and discussions on mathematics and computer science.
 
+## Featured Content
+
+::: {#featured-content}
+:::
+
 ## Latest Posts
 
 ::: {#recent-posts}
