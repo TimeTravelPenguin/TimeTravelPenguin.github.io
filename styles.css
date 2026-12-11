@@ -1,3 +1,20 @@
+/* Project logos */
+
+.bi-phase::before {
+  content: "";
+  display: inline-block;
+
+  width: 1em;
+  height: 1em;
+
+  background-image: url("./projects/phase/logo.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  vertical-align: -0.125em;
+}
+
 /* Citation modal */
 
 #citation-modal {
