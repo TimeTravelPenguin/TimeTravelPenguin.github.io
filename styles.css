@@ -17,6 +17,10 @@
 
 /* Citation modal */
 
+.quarto-appendix-citeas {
+  padding: 0.5rem;
+}
+
 #citation-modal {
   width: min(680px, 90vw);
   max-height: 85vh;

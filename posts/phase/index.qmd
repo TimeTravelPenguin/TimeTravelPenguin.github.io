@@ -1,7 +1,10 @@
 ---
 title: "Introducing Phase"
 date: "2026-12-11"
-draft: true
+bibliography: refs.bib
+nocite: |
+  @*
+  
 categories:
   - Rust
   - Typst
@@ -19,8 +22,6 @@ code-links:
     icon: github
 ---
 
-![](/projects/phase/cover.png)
-
 I have always found visualisation techniques of complex functions to be interesting and
 rather fun to play with. However, *enhanced phase portraits* are especially interesting.
 While it is relatively simple to create a regular phase portrait using a naive approach,
@@ -29,7 +30,69 @@ doubly true---especially once you begin to recognise the number of additional fe
 require if you want your export to be of high-quality, without things such as jagged
 artifacts.
 
+![Phase portrait of $f(z) = (z^3 + 1) / (z^3 -1)$.](/projects/phase/cover.png){#fig-cover}
+
 As someone who has an obsession for tools such as [Typst](https://typst.app/), and tools
 dedicated to creating mathematics visualisations, my interest in phase portraits very
-quickly became a project with several goals. Most importantly, it should be capable of
-producing figures form within Typst relatively efficiently.
+quickly became a project with several ambitious goals.
+
+## What are Phase Portraits?
+
+For a full explanation on the topic, the article [Domain Coloring] gives a good
+introduction to the topic. The following uses their example, which is a good illustration.
+
+A phase portrait is, in short, a visualisation of the complex map $f : CC -> CC$ where 
+each point is coloured based on $z mapsto op("Arg")(f(z))$. @fig-cover shows an example of
+the sixth roots of unity. We can see that the zeros and poles are easily identifiable on a
+phase portrait.
+
+The main problem with phase portraits becomes evident when you work with non-analytic
+functions. The phase portraits of @fig-portraits showcase this issue. Although these are
+two very different functions, both appear identical. In fact, both functions have equal 
+phase, except the zeros/poles.
+
+::: {#fig-portraits layout-ncol=2}
+
+![$quad f(z) = (z-1)/(z^2+z+1)$](./images/phase-portrait.png)
+
+![$quad g(z) = (z-1)(macron(z)^2+macron(z)+1)$](./images/phase-portrait.png)
+
+Comparison of two phase portraits. Both plots appear identical as it lacks additional
+detail.
+
+:::
+
+From this simple example, it would appear that regular phase portraits lack a significant
+amount of information. A regular phase portrait of an analytic function is unique up to
+multiplication by a positive real constant. In fact, the phase portrait of an analytic
+function, together with its modulus at any single nonzero point, uniquely determines the
+entire function on its connected domain.
+
+What this means is that when attempting to analyse non-analytic complex functions, the
+regular phase portrait offers a relatively small amount information.
+
+We can vastly improve on our analysis by instead using an *enhanced phase portrait*. These
+are portraits with particular modifications. Shown in @fig-enhanced-portraits are a pair
+of enhanced phase portraits that shows the level curves of the modulus at regular
+intervals.
+
+::: {#fig-enhanced-portraits layout-ncol=2}
+
+![$quad f(z) = (z-1)/(z^2+z+1)$](./images/phase-portrait-f1.png)
+
+![$quad g(z) = (z-1)(macron(z)^2+macron(z)+1)$](./images/phase-portrait-f2.png)
+
+Comparison of two *enhanced* phase portraits, with contours corresponding to level sets of
+each function’s modulus.
+
+:::
+
+Now, we have access to a variety of information. Not only can we see how the mappings have
+different structures, but we can also gain an understanding for how the gradients of each
+function behave. I won't go into details here, but these curves---especially when more
+than one set of curves are used---are incredibly powerful and provide a *lot* more
+information that you might initially think.
+
+For a much more in depth look, I would suggest Wergert's book [@wegert_visual_2012].
+
+[Domain Coloring]: https://complex-analysis.com/content/domain_coloring.html

@@ -45,3 +45,4 @@ filters:
 extensions:
   typst-render:
     math: typst
+    preamble: "_typst/preamble.typ"
