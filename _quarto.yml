@@ -1,0 +1,44 @@
+project:
+  type: website
+  render:
+    - "/*.qmd"
+    - "projects/**/*.qmd"
+    - "posts/**/*.qmd"
+
+website:
+  description: "Discussions on Mathematics and Computer Science"
+  site-url: https://timetravelpenguin.github.io/
+  title: "Phillip Smith"
+
+  repo-url: https://github.com/TimeTravelPenguin/TimeTravelPenguin.github.io
+  repo-actions: [edit, source, issue]
+
+  page-footer:
+    center: "© Phillip Smith, 2026"
+
+  navbar:
+    left:
+      - index.qmd
+      - posts.qmd
+      - projects.qmd
+      - about.qmd
+    right:
+      - icon: github
+        href: https://github.com/
+      - icon: linkedin
+        href: https://linkedin.com/in/phillipesmith/
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    respect-user-color-scheme: true
+    css: styles.css
+
+filters:
+  - typst-render
+
+extensions:
+  typst-render:
+    math: typst

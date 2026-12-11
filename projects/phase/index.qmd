@@ -1,0 +1,22 @@
+---
+title: "Phase"
+description: "A Typst package for visualising complex functions."
+date: 2026-12-11
+
+image: cover.png
+image-alt: "A complex function phase portrait"
+
+categories:
+  - Rust
+  - Typst
+  - Mathematics
+  - Complex Analysis
+
+code-links:
+  - text: GitHub Repository
+    icon: github
+    href: https://github.com/TimeTravelPenguin/phase
+---
+
+As someone who has an obsession for tools such as [Typst](https://typst.app/), along with
+tools dedicated to creating mathematics visualisations.

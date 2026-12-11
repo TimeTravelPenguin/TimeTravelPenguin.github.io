@@ -1,0 +1,32 @@
+---
+title: "Projects"
+
+listing:
+  contents: "projects/*/index.qmd"
+  type: grid
+
+  sort: "date desc"
+  sort-ui: [title, date]
+  filter-ui: [title, description, categories]
+  categories: true
+
+  fields:
+    - title
+    - description
+    - image
+    - categories
+    - date
+
+  template-params:
+    columns: 3
+    image-height: 180px
+
+  page-size: 18
+
+page-layout: full
+title-block-banner: false
+toc: false
+---
+
+A collection of personal projects exploring mathematics, computer science, and their
+applications.

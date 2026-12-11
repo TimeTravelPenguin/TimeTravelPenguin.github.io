@@ -1,0 +1,24 @@
+---
+title: "About"
+image: profile.jpg
+about:
+  template: jolla
+  links:
+    - icon: github
+      text: Github
+      href: https://github.com/TimeTravelPenguin
+    - icon: linkedin
+      text: LinkedIn
+      href: https://linkedin.com/in/phillipesmith/
+---
+
+I am a graduate with degrees in mathematics and computer science. I have a wide range of
+experience in software development, including languages such as Rust, Python, C#, and
+Haskell.
+
+I am particularly interested in exploring the intersection between mathematics and
+computer science, especially in areas such as complex analysis, numerical methods, and
+algorithm design.
+
+My work often involves creating visualizations and tools that make complex mathematical
+concepts more accessible and engaging.
