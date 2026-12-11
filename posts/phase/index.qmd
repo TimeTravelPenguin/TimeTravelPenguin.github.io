@@ -1,0 +1,35 @@
+---
+title: "Introducing Phase"
+date: "2026-12-11"
+draft: true
+categories:
+  - Rust
+  - Typst
+  - Mathematics
+  - Complex Analysis
+ 
+other-links:
+  - text: Phase — Project Page
+    href: /projects/phase/index.html
+    icon: phase
+
+code-links:
+  - text: Source Repository
+    href: https://github.com/TimeTravelPenguin/phase
+    icon: github
+---
+
+![](/projects/phase/cover.png)
+
+I have always found visualisation techniques of complex functions to be interesting and
+rather fun to play with. However, *enhanced phase portraits* are especially interesting.
+While it is relatively simple to create a regular phase portrait using a naive approach,
+doing so efficiently can be a challenge. For the case of the enhanced variant, this is
+doubly true---especially once you begin to recognise the number of additional features you
+require if you want your export to be of high-quality, without things such as jagged
+artifacts.
+
+As someone who has an obsession for tools such as [Typst](https://typst.app/), and tools
+dedicated to creating mathematics visualisations, my interest in phase portraits very
+quickly became a project with several goals. Most importantly, it should be capable of
+producing figures form within Typst relatively efficiently.

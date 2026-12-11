@@ -18,6 +18,3 @@ code-links:
     icon: github
     href: https://github.com/TimeTravelPenguin/phase
 ---
-
-As someone who has an obsession for tools such as [Typst](https://typst.app/), along with
-tools dedicated to creating mathematics visualisations.
