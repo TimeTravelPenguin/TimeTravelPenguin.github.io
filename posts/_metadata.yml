@@ -17,3 +17,5 @@ featured: false
 
 # Publishing
 citation: true
+appendix-cite-as: [display, bibtex]
+author: Phillip Smith

@@ -36,6 +36,8 @@ format:
       dark: darkly
     respect-user-color-scheme: true
     css: styles.css
+    include-after-body:
+      - _includes/citation-modal.html
 
 filters:
   - typst-render

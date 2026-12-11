@@ -1,0 +1,84 @@
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const appendix = document.querySelector("#quarto-appendix");
+    const citation = appendix?.querySelector(
+      ".quarto-appendix-bibtex, .quarto-appendix-citeas",
+    );
+
+    const section = citation?.closest(".quarto-appendix-contents");
+
+    if (!section) return;
+
+    // Create the modal.
+    const dialog = document.createElement("dialog");
+    dialog.id = "citation-modal";
+    dialog.setAttribute("aria-labelledby", "citation-modal-title");
+
+    dialog.innerHTML = `
+        <div class="citation-modal-header">
+            <h4 id="citation-modal-title">Cite this page</h4>
+            <button class="btn-close"
+                    aria-label="Close"
+                    type="button"></button>
+        </div>
+        <div class="citation-modal-body"></div>
+    `;
+
+    document.body.appendChild(dialog);
+
+    // Move Quarto's generated citation into the modal.
+    section.querySelector(".quarto-appendix-heading")?.remove();
+
+    dialog.querySelector(".citation-modal-body").append(section);
+
+    // Hide the appendix if nothing else remains.
+    if (!appendix.children.length) {
+      appendix.hidden = true;
+    }
+
+    // Create the sidebar link.
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "citation-modal-trigger";
+    trigger.setAttribute("aria-haspopup", "dialog");
+
+    trigger.innerHTML = `
+        <i class="bi bi-quote"></i>
+        Cite this page
+    `;
+
+    trigger.addEventListener("click", () => {
+      dialog.showModal();
+    });
+
+    const sidebar = document.querySelector("#quarto-margin-sidebar");
+
+    if (sidebar) {
+      sidebar.appendChild(trigger);
+
+      // Provide an alternative for narrow screens.
+      const fallback = trigger.cloneNode(true);
+      fallback.classList.add("citation-modal-mobile");
+
+      fallback.addEventListener("click", () => {
+        dialog.showModal();
+      });
+
+      document.querySelector("#title-block-header")?.appendChild(fallback);
+    } else {
+      document.querySelector("main")?.prepend(trigger);
+    }
+
+    // Close button.
+    dialog
+      .querySelector(".btn-close")
+      .addEventListener("click", () => dialog.close());
+
+    // Close when clicking outside the modal.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  });
+</script>
